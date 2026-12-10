@@ -1,0 +1,17 @@
+/* Import Tailwind */
+@import "tailwindcss";
+
+/* Brand colors */
+@theme {
+    --color-bg: #ffffff;
+    --color-surface: #efefef;
+    --color-ink: #111111;
+    --color-muted: #666666;
+    --color-primary: #C8102E;
+    --color-accent: #FFCC0E;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+}
