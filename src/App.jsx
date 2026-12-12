@@ -13,15 +13,14 @@ function App() {
       .catch(error => console.error('Error loading data', error));
   }, []);
 
-  // variables for pagination used in slice
+  // variable for pagination used in slice and to calculate ceiling
   const [floor, setFloor] = useState(0);
-  const [ceiling, setCeiling] = useState(100);
 
+  // when the user clicks the pagination buttons, handle paging
   const handlePage = (where) => {
 
     // used to do the maths, set at the end of the function
     let calculatedFloor = floor;
-    let calculatedCeiling = ceiling;
 
     // if a negative value is passed, page down
     if (where < 0) {
@@ -48,18 +47,12 @@ function App() {
       }
     }
 
-    // calculate ceiling based on floor
-    calculatedCeiling = calculatedFloor + 100;
-
-    // make sure the ceiling is not greater than the length of the data
-    if (calculatedCeiling > lotteryData.length) {
-      calculatedCeiling = lotteryData.length;
-    }
-
-    // set the values
+    // set the floor value
     setFloor(calculatedFloor);
-    setCeiling(calculatedCeiling);
   }
+
+  // calculate the ceiling value
+  let ceiling = Math.min(floor + 100, lotteryData.length);
 
   return (
     <main className="max-w-7xl mx-auto px-2 py-4 grid gap-8">

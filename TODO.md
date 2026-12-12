@@ -2,6 +2,7 @@
 
 ## Complete
 - [x] Paginated layout or "load more"
+- [x] Refactor pagination
 
 ## Up Next
 - [ ] Format date/time
