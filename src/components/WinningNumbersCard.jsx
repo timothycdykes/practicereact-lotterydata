@@ -1,4 +1,4 @@
-export const WinningNumbersCard = ({winningNumbers, drawDate}) => {
+export const WinningNumbersCard = ({winningNumbers, drawDate, index}) => {
 
     const numbers = winningNumbers.split(" ");
 
