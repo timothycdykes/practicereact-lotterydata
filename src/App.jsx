@@ -23,6 +23,7 @@ function App() {
     // Parse as integer to prevent string concatenation on numbers
     let parsedValue = parseInt(e.target.value, 10);
     setUserSelectedPageSize(parsedValue);
+    setFloor(0);
   }
 
   // variable for pagination used in slice and to calculate ceiling
@@ -37,12 +38,12 @@ function App() {
     // if a negative value is passed, page down
     if (where < 0) {
 
-      // if -perPageNumber would take it 0 or below
+      // if -userSelectedPageSize would take it 0 or below
       if ((calculatedFloor - userSelectedPageSize) <= 0) {
         // then make it 0 (can't have -1 page)
         calculatedFloor = 0;
       } else {
-        // otherwise minus perPageNumber is safe
+        // otherwise minus userSelectedPageSize is safe
         calculatedFloor -= userSelectedPageSize;
       }
 
@@ -51,10 +52,10 @@ function App() {
 
       // if the new floor would exceed our data length
       if ((calculatedFloor + userSelectedPageSize) >= lotteryData.length) {
-        // we top out at perPageNumber less than the data length
+        // we top out at userSelectedPageSize less than the data length
         calculatedFloor = lotteryData.length - userSelectedPageSize;
       } else {
-        // otherwise add perPageNumber is safe
+        // otherwise add userSelectedPageSize is safe
         calculatedFloor += userSelectedPageSize;
       }
     } else {
@@ -103,9 +104,9 @@ function App() {
       {/* pagination controls, buttons disable if they would take the floor or ceiling outside of the range */}
       <div className="flex flex-row flex-wrap gap-4 justify-center items-center">
         <p className="w-full text-center">Showing {floor + 1} - {ceiling} of {lotteryData.length}</p>
-        <button onClick={() => handlePage(-1)} disabled={floor === 0} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-perPageNumber">Prev</button>
-        <button onClick={() => handlePage(1)} disabled={ceiling === lotteryData.length} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-perPageNumber">Next</button>
-        <button onClick={() => handlePage(0)} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-perPageNumber">Reset</button>
+        <button onClick={() => handlePage(-1)} disabled={floor === 0} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Prev</button>
+        <button onClick={() => handlePage(1)} disabled={ceiling === lotteryData.length} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Next</button>
+        <button onClick={() => handlePage(0)} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Reset</button>
       </div>
     </main>
   )
