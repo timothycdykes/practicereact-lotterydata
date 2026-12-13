@@ -63,6 +63,13 @@ function App() {
 
     // set the floor value
     setFloor(calculatedFloor);
+
+    // scroll to the top of the data
+    document.getElementById("lottery-data-top").scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+      inline: "nearest"
+    });
   }
 
   // calculate the ceiling value
@@ -81,7 +88,7 @@ function App() {
           }
         </select>
       </div>
-      <div className="lottery-data grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div id="lottery-data-top" className="lottery-data px-2 py-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {/* populate the page with winning number cards */}
         {
           lotteryData.slice(floor, ceiling).map((lottery) => (
