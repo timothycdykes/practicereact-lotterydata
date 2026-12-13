@@ -6,8 +6,12 @@
 - [x] Format date/time
 
 ## Up Next
+- [ ] User option: Page sizes, 100, 80, 60, 40, 20, 12 (divisible by 4 to retain layout)
+- [ ] Scroll to top after page change
+- [ ] Show multiplier on the corner of the card
 
 ## Ideas
+- [ ] Fetch live data, fallback to the cached data in public directory
 - [ ] Filter: drawings by year
 - [ ] Sort: by date, ascending or descending
 - [ ] Test your numbers: Enter 6 numbers and see if they would have one at some point in history
