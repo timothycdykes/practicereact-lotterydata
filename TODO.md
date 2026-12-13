@@ -11,6 +11,8 @@
 - [ ] Show multiplier on the corner of the card
 
 ## Ideas
+- [ ] Add header, footer
+- [ ] Add link to data source
 - [ ] Fetch live data, fallback to the cached data in public directory
 - [ ] Filter: drawings by year
 - [ ] Sort: by date, ascending or descending
