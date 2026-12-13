@@ -5,9 +5,9 @@
 - [x] Refactor pagination
 - [x] Format date/time
 - [x] User option: Page sizes, 100, 56, 28, 12 (sizes divisible by 4 to retain layout)
+- [x] Scroll to top after page change
 
 ## Up Next
-- [ ] Scroll to top after page change
 - [ ] Show multiplier on the corner of the card
 
 ## Ideas
