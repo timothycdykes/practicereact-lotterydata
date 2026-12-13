@@ -4,9 +4,9 @@
 - [x] Paginated layout or "load more"
 - [x] Refactor pagination
 - [x] Format date/time
+- [x] User option: Page sizes, 100, 56, 28, 12 (sizes divisible by 4 to retain layout)
 
 ## Up Next
-- [ ] User option: Page sizes, 100, 80, 60, 40, 20, 12 (divisible by 4 to retain layout)
 - [ ] Scroll to top after page change
 - [ ] Show multiplier on the corner of the card
 
