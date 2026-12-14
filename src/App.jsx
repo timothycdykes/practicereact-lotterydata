@@ -97,6 +97,7 @@ function App() {
               key={lottery[":id"]}
               winningNumbers={lottery.winning_numbers}
               drawDate={lottery.draw_date}
+              multiplier={lottery.multiplier}
             />
           ))
         }
