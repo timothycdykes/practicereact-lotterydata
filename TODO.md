@@ -6,13 +6,13 @@
 - [x] Format date/time
 - [x] User option: Page sizes, 100, 56, 28, 12 (sizes divisible by 4 to retain layout)
 - [x] Scroll to top after page change
+- [x] Show multiplier on the corner of the card
 
 ## Up Next
-- [ ] Show multiplier on the corner of the card
-
-## Ideas
 - [ ] Add header, footer
 - [ ] Add link to data source
+
+## Ideas
 - [ ] Fetch live data, fallback to the cached data in public directory
 - [ ] Filter: drawings by year
 - [ ] Sort: by date, ascending or descending
