@@ -9,9 +9,10 @@
 - [x] Show multiplier on the corner of the card
 - [x] Add header, footer
 - [x] Add link to data source
+- [x] Fetch live data, fallback to the cached data in public directory
 
 ## Up Next
-- [ ] Fetch live data, fallback to the cached data in public directory
+- [ ] Add isLoading state
 
 ## Ideas
 - [ ] Filter: drawings by year
