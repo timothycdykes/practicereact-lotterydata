@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { WinningNumbersCard } from './components/WinningNumbersCard';
+import Layout from './components/layout/Layout';
 
 function App() {
 
@@ -77,39 +78,40 @@ function App() {
   let ceiling = Math.min(floor + userSelectedPageSize, lotteryData.length);
 
   return (
-    <main className="max-w-7xl mx-auto px-2 py-4 grid gap-8">
-      <h1 className="text-6xl">Powerball Data</h1>
-      <div className="w-full flex flex-row justify-end gap-4">
-        <p className="font-bold">Page Size: </p>
-        <select name="page-size" id="page-size" defaultValue="24" onChange={handlePageSizeChange}>
+    <Layout>
+      <main className="max-w-7xl mx-auto px-2 py-4 grid gap-8">
+        <div className="w-full flex flex-row justify-end gap-4">
+          <p className="font-bold">Page Size: </p>
+          <select name="page-size" id="page-size" defaultValue="24" onChange={handlePageSizeChange}>
+            {
+              pageSizes.map((pageSize) => (
+                <option key={pageSize} value={pageSize}>{pageSize}</option>
+              ))
+            }
+          </select>
+        </div>
+        <div id="lottery-data-top" className="lottery-data px-2 py-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {/* populate the page with winning number cards */}
           {
-            pageSizes.map((pageSize) => (
-              <option key={pageSize} value={pageSize}>{pageSize}</option>
+            lotteryData.slice(floor, ceiling).map((lottery) => (
+              <WinningNumbersCard
+                key={lottery[":id"]}
+                winningNumbers={lottery.winning_numbers}
+                drawDate={lottery.draw_date}
+                multiplier={lottery.multiplier}
+              />
             ))
           }
-        </select>
-      </div>
-      <div id="lottery-data-top" className="lottery-data px-2 py-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {/* populate the page with winning number cards */}
-        {
-          lotteryData.slice(floor, ceiling).map((lottery) => (
-            <WinningNumbersCard
-              key={lottery[":id"]}
-              winningNumbers={lottery.winning_numbers}
-              drawDate={lottery.draw_date}
-              multiplier={lottery.multiplier}
-            />
-          ))
-        }
-      </div>
-      {/* pagination controls, buttons disable if they would take the floor or ceiling outside of the range */}
-      <div className="flex flex-row flex-wrap gap-4 justify-center items-center">
-        <p className="w-full text-center">Showing {floor + 1} - {ceiling} of {lotteryData.length}</p>
-        <button onClick={() => handlePage(-1)} disabled={floor === 0} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Prev</button>
-        <button onClick={() => handlePage(1)} disabled={ceiling === lotteryData.length} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Next</button>
-        <button onClick={() => handlePage(0)} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Reset</button>
-      </div>
-    </main>
+        </div>
+        {/* pagination controls, buttons disable if they would take the floor or ceiling outside of the range */}
+        <div className="flex flex-row flex-wrap gap-4 justify-center items-center">
+          <p className="w-full text-center">Showing {floor + 1} - {ceiling} of {lotteryData.length}</p>
+          <button onClick={() => handlePage(-1)} disabled={floor === 0} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Prev</button>
+          <button onClick={() => handlePage(1)} disabled={ceiling === lotteryData.length} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Next</button>
+          <button onClick={() => handlePage(0)} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Reset</button>
+        </div>
+      </main>
+    </Layout>
   )
 }
 
