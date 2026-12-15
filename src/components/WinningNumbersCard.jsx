@@ -24,9 +24,12 @@ export const WinningNumbersCard = ({ winningNumbers, drawDate, multiplier }) => 
             <div className="winning-date text-xs text-center">
                 {formattedDate}
             </div>
-            <div className="multiplier absolute aspect-square w-[36px] -bottom-[12px] -right-[12px] flex items-center justify-center font-bold text-surface bg-primary starburst motion-safe:animate-[spin_12s_linear_infinite] transition-transform duration-300 hover:motion-safe:scale-110">
-                <span className="animate-[spin_12s_linear_infinite_reverse] antialiased">{multiplier}</span>
-            </div>
+            {
+                multiplier &&
+                <div className="multiplier absolute aspect-square w-[36px] -bottom-[12px] -right-[12px] flex items-center justify-center font-bold text-surface bg-primary starburst motion-safe:animate-[spin_12s_linear_infinite] transition-transform duration-300 hover:motion-safe:scale-110">
+                    <span className="motion-safe:animate-[spin_12s_linear_infinite_reverse] antialiased">{multiplier}</span>
+                </div>
+            }
         </div>
     )
 }
