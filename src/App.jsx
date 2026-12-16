@@ -6,6 +6,7 @@ function App() {
 
   // get the data
   const [lotteryData, setLotteryData] = useState([]);
+  const [isDataLoaded, setIsDataLoaded] = useState(false);
 
   async function getData() {
 
@@ -53,7 +54,8 @@ function App() {
       }
 
       data = await response.json();
-
+    } finally {
+      setIsDataLoaded(true);
     }
 
     // set the data
@@ -136,15 +138,15 @@ function App() {
         {
           lotteryData.length > 0 &&
           <div className="w-full flex flex-row justify-end gap-4">
-          <p className="font-bold">Page Size: </p>
-          <select name="page-size" id="page-size" defaultValue="24" onChange={handlePageSizeChange}>
-            {
-              pageSizes.map((pageSize) => (
-                <option key={pageSize} value={pageSize}>{pageSize}</option>
-              ))
-            }
-          </select>
-        </div>
+            <p className="font-bold">Page Size: </p>
+            <select name="page-size" id="page-size" defaultValue="24" onChange={handlePageSizeChange}>
+              {
+                pageSizes.map((pageSize) => (
+                  <option key={pageSize} value={pageSize}>{pageSize}</option>
+                ))
+              }
+            </select>
+          </div>
         }
         <div id="lottery-data-top" className="lottery-data px-2 py-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {/* populate the page with winning number cards */}
@@ -162,17 +164,21 @@ function App() {
         {/* pagination controls, buttons disable if they would take the floor or ceiling outside of the range */}
         {/* only render the controls if there is data to render */}
         {
-          lotteryData.length ?
-            <div className="flex flex-row flex-wrap gap-4 justify-center items-center">
-              <p className="w-full text-center">Showing {floor + 1} - {ceiling} of {lotteryData.length}</p>
-              <button onClick={() => handlePage(-1)} disabled={floor === 0} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Prev</button>
-              <button onClick={() => handlePage(1)} disabled={ceiling === lotteryData.length} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Next</button>
-              <button onClick={() => handlePage(0)} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Reset</button>
-            </div>
-            : <p className="w-full text-center">Nothing to show.</p>
+          isDataLoaded ?
+            (
+              lotteryData.length ?
+                <div div className="flex flex-row flex-wrap gap-4 justify-center items-center">
+                  <p className="w-full text-center">Showing {floor + 1} - {ceiling} of {lotteryData.length}</p>
+                  <button onClick={() => handlePage(-1)} disabled={floor === 0} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Prev</button>
+                  <button onClick={() => handlePage(1)} disabled={ceiling === lotteryData.length} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Next</button>
+                  <button onClick={() => handlePage(0)} className="bg-primary text-surface font-bold px-4 py-2 rounded cursor-pointer transition-transform duration-300 hover:motion-safe:scale-110 disabled:cursor-not-allowed disabled:hover:scale-100">Reset</button>
+                </div>
+                : <p className="w-full text-center">There is no data to load.</p>
+            )
+            : <p className="w-full text-center">Loading...</p>
         }
       </main>
-    </Layout>
+    </Layout >
   )
 }
 
