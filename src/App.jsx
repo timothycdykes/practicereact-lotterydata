@@ -163,6 +163,7 @@ function App() {
         </div>
         {/* pagination controls, buttons disable if they would take the floor or ceiling outside of the range */}
         {/* only render the controls if there is data to render */}
+        {/* show the user appropriate messaging depending on load state and data */}
         {
           isDataLoaded ?
             (
